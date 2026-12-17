@@ -322,10 +322,21 @@ async function updateAll() {
   const bad = res.filter(r => r.bad), ch = res.filter(r => r.changed).length; if (!res.length) say("Nothing has been sent from this workbook yet."); else if (bad.length) say(`${bad.length} of ${res.length} not updated. ${bad[0].id}: ${bad[0].bad}`, { bad: true, stay: true }); else say(ch ? `${ch} of ${res.length} changed and sent. Refresh in Word.` : `All ${res.length} checked, none changed.`);
   await drawMine(Object.fromEntries(res.map(r => [r.id, r])));
 }
+/* Copy for Word: Excel and Word may not share the add-in storage, so everything sent travels as one text on the clipboard */
+function copyForWord() {
+  let b; try { b = window.AKStore.bundle(); } catch (e) { return say(UI.why(e), { bad: true }); }
+  const box = $("#cpBox"), out = $("#cpOut"), done = n => { box.hidden = false; $("#cpSay").textContent = n; };
+  out.value = b.text; let ok = false;
+  try { box.hidden = false; out.focus(); out.select(); ok = document.execCommand("copy"); } catch (e) { ok = false; }
+  const said = `${plural(b.count, "item")} copied. In Word: Linked figures, Paste from Excel, then Ctrl+V and Add.`;
+  if (ok) { done(said); return say(said); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b.text).then(() => { done(said); say(said); }, () => done("Copying was blocked: click in the box, press Ctrl+A and Ctrl+C, then paste in Word."));
+  else done("Copying was blocked: click in the box, press Ctrl+A and Ctrl+C, then paste in Word.");
+}
 async function drawMine(res = {}) {
   const box = $("#mine"); await xl(async ctx => {
     const m = await pubs(ctx), ids = Object.keys(m);
-    box.innerHTML = `<h2>${icn("folder")}Sent from this workbook</h2>` + (ids.length ? `<button class="b w" id="upAll">Send all again ${kbd("updateAll")}</button><div class="list">${ids.map(id => { const o = m[id], r = res[id] || {}; return `<div class="it"><button class="it grow" style="border:0;padding:0" data-pub="${id}"><span class="grow"><b>${esc(o.title)}</b><small>${r.bad ? esc(r.bad) : `${o.as ? FORMS[o.as] : o.kind}, sent ${ago(o.at)}`}</small></span></button>${r.bad ? `<span class="tag bad">not sent</span>` : r.changed ? `<span class="tag ok">changed</span>` : ""}<button class="b t" data-unpub="${id}" title="Word keeps the last version">Stop sending</button></div>`; }).join("")}</div>` : `<p class="m s">Nothing yet.</p>`);
+    box.innerHTML = `<h2>${icn("folder")}Sent from this workbook</h2>` + (ids.length ? `<button class="b w" id="upAll">Send all again ${kbd("updateAll")}</button><button class="b w" id="cpWord" title="Use this when Word does not list what you sent: paste it in Word under Paste from Excel">Copy for Word</button><div class="list">${ids.map(id => { const o = m[id], r = res[id] || {}; return `<div class="it"><button class="it grow" style="border:0;padding:0" data-pub="${id}"><span class="grow"><b>${esc(o.title)}</b><small>${r.bad ? esc(r.bad) : `${o.as ? FORMS[o.as] : o.kind}, sent ${ago(o.at)}`}</small></span></button>${r.bad ? `<span class="tag bad">not sent</span>` : r.changed ? `<span class="tag ok">changed</span>` : ""}<button class="b t" data-unpub="${id}" title="Word keeps the last version">Stop sending</button></div>`; }).join("")}</div>` : `<p class="m s">Nothing yet.</p>`);
   });
 }
 const unpublish = id => xl(async ctx => { const m = await pubs(ctx), t = m[id].title, nm = ctx.workbook.names.getItemOrNullObject(rangeName(id)); await ctx.sync(); if (!nm.isNullObject) nm.delete(); delete m[id]; savePubs(ctx, m); await ctx.sync(); await post(`items/${id}/delete`, {}); say(`"${t}" is no longer sent. Word keeps the last version.`); }).then(() => drawMine());
@@ -458,6 +469,7 @@ async function saveSource() { const D = window.AKData; D.save(readSource()); D.m
 async function testSource() { const D = window.AKData; D.save(readSource()); D.mcp.reset(); AKFn.clear(); drawSource(); $("#srcOut").textContent = "Testing…"; try { $("#srcOut").innerHTML = (await D.test()).map(t => `<div>${esc(t)}</div>`).join(""); } catch (e) { $("#srcOut").innerHTML = `<div style="color:var(--a-bad)">${esc(e.message)}</div>`; } }
 function wireSource() { drawSource(); $("#srcKind").onchange = kindShown; $("#srcSave").onclick = e => act(saveSource, e.currentTarget); $("#srcTest").onclick = e => act(testSource, e.currentTarget); }
 
+document.addEventListener("click", e => { if (e.target.closest("#cpWord")) copyForWord(); });
 Office.onReady(info => {
   wireSource();
   wire();

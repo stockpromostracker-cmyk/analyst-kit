@@ -189,8 +189,28 @@ function items(q) {
     .filter(s => !q || JSON.stringify(s).toLowerCase().includes(String(q).toLowerCase()));
   out.sort((a, b) => (b.published_at || "").localeCompare(a.published_at || "")); return { items: out };
 }
+/* Fallback when Excel and Word do not share this storage: everything sent, as one text to paste in Word */
+const B64 = { to: s => btoa(unescape(encodeURIComponent(s))), from: s => decodeURIComponent(escape(atob(s))) }, BUNDLE = "AKIT1:";
+function bundle() {
+  const list = ids().map(id => ({ o: readItem(id), png: ls.get(IK + id + ".png") })).filter(x => x.o);
+  if (!list.length) throw new Error("Nothing has been sent yet: use Send to Word first.");
+  return { text: BUNDLE + B64.to(JSON.stringify(list)), count: list.length };
+}
+function take(text) {
+  const t = String(text || "").replace(/\s+/g, ""); if (!t.startsWith(BUNDLE)) throw new Error("That is not text from Copy for Word in Excel.");
+  let list; try { list = JSON.parse(B64.from(t.slice(BUNDLE.length))); } catch (e) { throw new Error("The pasted text is cut off or changed: copy it again in Excel."); }
+  if (!Array.isArray(list)) throw new Error("The pasted text is not a list of items.");
+  let n = 0; for (const x of list) {
+    const o = x && x.o; if (!o || !SLUG.test(String(o.id || "")) || !["table", "number", "chart"].includes(o.kind)) continue;
+    if (x.png && !/^iVBORw0KGgo/.test(x.png)) continue;
+    if (!ls.set(IK + o.id, JSON.stringify(o)) || (x.png && !ls.set(IK + o.id + ".png", x.png))) throw new Error("This PC's add-in storage is full: delete old items or paste fewer.");
+    n++;
+  }
+  if (!n) throw new Error("Nothing in the pasted text could be read.");
+  return { count: n };
+}
 const AKStore = {
-  items, publish, forms,
+  items, publish, forms, bundle, take,
   item: id => { const o = readItem(id); if (!o) throw new Error(`no published item '${id}' on this PC`); return o; },
   png: id => { const b = ls.get(IK + id + ".png"); if (!b) throw new Error("The chart image is missing on this PC: send it again from Excel."); return b; },
   remove: id => { const had = !!readItem(id); ls.del(IK + id); ls.del(IK + id + ".png"); return { deleted: had }; }

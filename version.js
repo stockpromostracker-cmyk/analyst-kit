@@ -1,1 +1,1 @@
-window.AKVER="1000";
+window.AKVER="1100";
