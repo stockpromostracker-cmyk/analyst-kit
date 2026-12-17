@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analyst Kit</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<link rel="stylesheet" href="shared/design-a.css"><link rel="stylesheet" href="kit.css"></head><body>
+<nav role="tablist" aria-label="Analyst Kit">
+<button role="tab" data-tab="data" data-i="search" aria-selected="true">Data</button><button role="tab" data-tab="check" data-i="shield" aria-selected="false">Check</button><button role="tab" data-tab="trace" data-i="split" aria-selected="false">Audit</button><button role="tab" data-tab="format" data-i="pen" aria-selected="false">Format</button><button role="tab" data-tab="chart" data-i="bars" aria-selected="false">Chart</button><button role="tab" data-tab="publish" data-i="file" aria-selected="false">Word</button><button role="tab" data-tab="tools" data-i="wrench" aria-selected="false">Tools</button></nav>
+
+<main id="data">
+<section class="card" id="srcCard"><details style="border:0;padding:0" id="srcBox"><summary><h2 data-i="signal">Data source <small class="m" id="srcNow" style="font-weight:400;margin-left:auto"></small></h2></summary>
+<div style="display:grid;gap:8px;margin-top:6px"><p class="m s">Where PRICE, NUM, FX and the other data functions get their figures. Everything else in the kit works without one. Kept on this PC only.</p>
+<label>Source<select id="srcKind"><option value="none">None: data functions show #N/A with the reason</option><option value="mcp">MCP server</option><option value="factset">FactSet API (adapter not written yet)</option></select></label>
+<label class="ck"><input type="checkbox" id="srcEcb" checked> FX from the ECB (free reference rates, no key)</label>
+<div id="srcMcp" hidden style="display:grid;gap:8px"><label>Server address<input id="mcpUrl" placeholder="https://…/mcp" autocomplete="off"></label><label>Token (if the server asks for one)<input id="mcpTok" type="password" autocomplete="off"></label>
+<label>Mapping: which tool answers each data path (JSON, see PROVIDERS.md)<textarea id="mcpMap" rows="7" spellcheck="false" style="width:100%;font:11.5px var(--a-mono);border:1px solid var(--a-border2);border-radius:7px;padding:6px;background:var(--a-card);color:var(--a-fg)"></textarea></label></div>
+<div id="srcFs" hidden style="display:grid;gap:8px"><p class="m s">The fields are kept so the adapter can use them once it is written; until then data functions say "FactSet adapter not set up yet".</p><div class="row"><label class="grow">User name (USERNAME-SERIAL)<input id="fsUser" autocomplete="off"></label><label class="grow">API key<input id="fsKey" type="password" autocomplete="off"></label></div></div>
+<div class="grid2"><button class="b p" type="button" id="srcSave">Save</button><button class="b" type="button" id="srcTest">Test</button></div><div id="srcOut" class="m s"></div></div></details></section>
+<section class="card" id="mainCo"></section>
+<form class="card" id="find"><h2 data-i="search">Reported figures</h2>
+<div class="row"><label class="grow">Company<input id="co" autocomplete="off" placeholder="e.g. Enea"></label><label class="grow">Item<input id="item" list="items" autocomplete="off" value="revenue"></label></div>
+<datalist id="items"><option>revenue<option>ebitda<option>ebit<option>pre-tax profit<option>net income<option>earnings per share<option>gross profit<option>operating cash flow<option>capex<option>cash<option>inventory<option>trade receivables<option>trade payables<option>total assets<option>equity<option>borrowings<option>lease liabilities<option>goodwill</datalist>
+<button class="b p w" type="submit">Show figures</button></form>
+<section class="card" id="res" hidden></section>
+<section class="card"><details style="border:0;padding:0"><summary><h2 data-i="calendar">Timeline</h2></summary><form id="tl" style="display:grid;gap:8px;margin-top:6px"><p class="m s">Builds the period header from the selected cell to the right. With a company, period ends come from its own reports; later periods follow the same financial year. Without one they are calendar quarters.</p>
+<div class="row"><label class="grow">First<input id="tlFrom" value="2023" required></label><label class="grow">Last<input id="tlTo" value="2028" required></label></div>
+<label>Layout<select id="tlLay"><option value="Q">Quarters</option><option value="Y">Years</option><option value="QQQQY">Quarters, then the year</option><option value="YQQQQ">Year, then its quarters</option><option value="YQQQQY">Opening year, then quarters and year</option></select></label>
+<label>Label style<input id="tlStyle" list="tlStyles" value="2026/1A" required></label><datalist id="tlStyles"><option>2026/1A<option>Q1 2026<option>1Q26<option>2026Q1<option>Q1 2026E<option>2026A<option>FY26</datalist>
+<div class="row"><label class="grow">Company<input id="tlCo" autocomplete="off" placeholder="for its own dates"></label><label class="grow">Last actual<input id="tlAct" autocomplete="off" placeholder="latest report"></label></div>
+<div class="row" style="flex-wrap:wrap;gap:4px 14px"><label class="ck"><input type="checkbox" id="tlYear" checked> Year</label><label class="ck"><input type="checkbox" id="tlEnd" checked> Period end</label><label class="ck"><input type="checkbox" id="tlRep"> Report date</label><label class="ck"><input type="checkbox" id="tlLive"> Formulas that follow the company</label></div>
+<button class="b p w" type="submit">Build timeline</button></form></details><div id="tlOut" hidden></div></section>
+<section class="card"><details style="border:0;padding:0"><summary><h2 data-i="notebook">All functions</h2></summary><p class="m s" style="margin-top:6px">Select an empty cell and click one to put the example there, then change the arguments.</p><div id="fns"></div></details></section>
+</main>
+
+<main id="check" hidden>
+<section class="card"><h2 data-i="shield">Check the model</h2><p class="m s">Lists what looks wrong and takes you to the cell. Where it can, it suggests what to write instead. Nothing changes until you press the button beside a suggestion.</p>
+<div class="row"><button class="b p grow" id="ckSheet">This sheet</button><button class="b grow" id="ckAll">Whole workbook</button></div></section>
+<section class="card" id="ckOut" hidden></section></main>
+
+<main id="trace" hidden>
+<section class="card"><h2 data-i="split">How this cell is calculated</h2>
+<div class="row"><button class="b p grow" id="trGo">Audit selected cell <kbd data-k="trace"></kbd></button><button class="b" id="trBack" disabled>Back</button></div></section>
+<section class="card" id="trOut" hidden></section></main>
+
+<main id="format" hidden>
+<section class="card"><h2 data-i="bars">Number format</h2><p class="m s">Each click moves the selection to the next format. Shortcuts: <span data-mod></span> and the letter.</p>
+<div class="grid2"><button class="b" data-cmd="fmtNumber">1,234.5</button><button class="b" data-cmd="fmtPercent">12.3%</button><button class="b" data-cmd="fmtMultiple">8.1x</button><button class="b" data-cmd="fmtPoints">+1.2 pp</button><button class="b" data-cmd="fmtDate">2026-12-15</button><span></span><button class="b" data-cmd="decLess" title="Fewer decimals">− decimal</button><button class="b" data-cmd="decMore" title="More decimals">+ decimal</button></div></section>
+<section class="card"><h2 data-i="pen">Colour code</h2><p class="m s"><span class="sw" style="background:#0000FF"></span>typed number &nbsp; <span class="sw" style="background:#000"></span>formula &nbsp; <span class="sw" style="background:#008000"></span>link to another sheet. Grey notes and white headers stay as they are.</p>
+<div class="row"><button class="b grow" data-cmd="colour">Colour selection</button><button class="b grow" id="colSheet">Colour sheet</button></div></section>
+<section class="card"><h2 data-i="clipboard">House style</h2><p class="m s">Colours, font, lines and axes. For a table, select all of it with the header row. For a chart, click it first. Undo puts everything back.</p>
+<label>Style<select id="theme"><option value="red">Redeye</option></select></label><button class="b p w" id="tbl">Style the selected table</button><div class="grid2"><button class="b" id="hsChart">Selected chart</button><button class="b" id="hsAll">Charts on sheet</button></div></section>
+<section class="card"><h2 data-i="wrench">Formulas</h2>
+<p class="m s">On the selected cells. The text n.a. cannot be added up with +, and Check no longer sees the error behind it.</p>
+<div class="grid2"><button class="b" id="wrap">Show n.a. on errors</button><button class="b" id="unwrap">Show errors again</button></div>
+</section></main>
+
+<main id="tools" hidden>
+<section class="card"><details open><summary><h2 data-i="zap">Quick sheets</h2></summary><p class="m s">A small analysis on a new sheet, with live formulas. Discard it when you are done.</p><div class="list" id="qkList"></div><div id="qkMine"></div></details></section>
+<section class="card"><details open><summary><h2 data-i="search">Find a line</h2></summary><form id="fnd" class="row"><label class="grow">Part of its name<input id="fndQ" autocomplete="off" placeholder="e.g. capex"></label><button class="b p" type="submit" style="align-self:end">Find</button></form><div id="fndOut" hidden></div></details></section>
+<section class="card"><details><summary><h2 data-i="wrench">Share without the add-in</h2></summary><p class="m s">Turns AK calculations into ordinary Excel formulas. Prices and reported figures become values, with their sources on a sheet of their own. Do it on the copy you send.</p>
+<div class="grid2"><button class="b p" id="freeze">Convert workbook</button><button class="b" id="thaw">Turn back</button></div><div id="shOut" hidden></div></details></section>
+<section class="card"><details><summary><h2 data-i="shield">Lock estimates</h2></summary><p class="m s">Copies Current into the next snapshot on your Revisions sheet, formatted like the one before. Before a report it also fills MY ESTIMATE.</p>
+<div class="row"><label class="grow">When<select id="lkKind"><option value="Preview">Before the report</option><option value="Post-report">After the report</option></select></label><label class="grow">Quarter<input id="lkPer" autocomplete="off" placeholder="next one"></label></div><button class="b p w" id="lkFind">Show what it will write</button><div id="lkOut" hidden></div></details></section>
+<section class="card"><details><summary><h2 data-i="clipboard">Archive estimates</h2></summary><p class="m s">Adds your locked estimates to the Revisions_History table, with consensus and the outcome, and fills in outcomes that were missing. Nothing already there is removed. AK.TRACKRECORD reads the table.</p>
+<button class="b p w" id="arFind">Show what it will add</button><div id="arOut" hidden></div></details></section>
+<section class="card"><details><summary><h2 data-i="pen">Shorten lookups</h2></summary><p class="m s">INDEX(Model_Q!$35:$35,MATCH(…)) becomes Model_Q!AA$35. The values stay the same; any cell that differs is put back.</p>
+<div class="grid2"><button class="b p" id="slSheet">This sheet</button><button class="b" id="slAll">Whole workbook</button></div><div id="slOut" hidden></div></details></section>
+<section class="card"><details><summary><h2 data-i="clipboard">Tidy</h2></summary><p class="m s">Finds hidden backup sheets, broken names and header rows nothing reads. You choose what goes.</p>
+<button class="b p w" id="tdFind">Look for clutter</button><div id="tdOut" hidden></div></details></section>
+<section class="card"><details><summary><h2 data-i="repeat">AK cells show #NAME?</h2></summary><p class="m s">Happens when a file was opened before the add-in had loaded.</p><button class="b w" id="rename">Enter the formulas again</button></details></section></main>
+
+<main id="chart" hidden>
+<section class="card"><h2 data-i="sparkle">Template</h2><div class="row"><label class="grow">Colours and font<select id="chTheme"><option value="red">Redeye</option></select></label></div><div class="grid2"><button class="b p" id="chNew" title="Select one or more rows with figures first">New from selection</button><button class="b" id="chDress">Apply to this chart</button></div><p class="m s">Series you add later get the next colour in the template. A ratio next to amounts becomes a line on its own axis.</p></section>
+<section class="card" id="chHead"></section>
+<section class="card" id="chPer" hidden><h2 data-i="calendar">Periods</h2>
+<div class="grid2"><button class="b" data-ch="0,1">Add next</button><button class="b" data-ch="0,-1">Drop last</button><button class="b" data-ch="-1,0">Add earlier</button><button class="b" data-ch="1,0">Drop first</button><button class="b" data-ch="1,1">Roll forward</button><button class="b" data-ch="-1,-1">Roll back</button></div><button class="b w" id="chEnd">Extend to the last period</button></section>
+<section class="card" id="chSer" hidden></section>
+<section class="card" id="chLook" hidden><h2 data-i="pen">Look</h2>
+<p class="m s">Axes</p><div class="grid2"><button class="b" data-look="axes" data-v="1">In series colour</button><button class="b" data-look="axes" data-v="0">Black</button><button class="b" data-look="grid">Gridlines on/off</button><button class="b" data-look="zero">Start at zero</button></div>
+<p class="m s">Numbers on the first axis</p><div class="row"><button class="b" data-look="number" data-v="1:#,##0">1,234</button><button class="b" data-look="number" data-v="1:0.0">1.2</button><button class="b" data-look="number" data-v="1:0%">12%</button><button class="b" data-look="number" data-v='1:0.0"x"'>1.2x</button></div>
+<p class="m s">Numbers on the second axis</p><div class="row"><button class="b" data-look="number" data-v="2:#,##0">1,234</button><button class="b" data-look="number" data-v="2:0.0">1.2</button><button class="b" data-look="number" data-v="2:0%">12%</button><button class="b" data-look="number" data-v='2:0.0"x"'>1.2x</button></div>
+<p class="m s">Legend</p><div class="row"><button class="b" data-look="legend" data-v="Bottom">Below</button><button class="b" data-look="legend" data-v="Top">Above</button><button class="b" data-look="legend" data-v="Right">Right</button><button class="b" data-look="legend" data-v="none">Hide</button></div>
+<p class="m s">Columns</p><div class="row"><button class="b" data-look="gap" data-v="1">Wider</button><button class="b" data-look="gap" data-v="-1">Narrower</button><button class="b" data-look="forecast">Estimates lighter</button></div>
+<p class="m s">Size</p><div class="row"><button class="b" data-look="size" data-v="364,227">Text column</button><button class="b" data-look="size" data-v="468,255">Wide</button><button class="b" data-look="size" data-v="227,184">Half</button></div></section></main>
+
+<main id="publish" hidden>
+<form class="card" id="pub"><h2 data-i="file">Send to Word</h2><p class="m s">Send a range or chart, then insert it from the Analyst Kit pane in Word. Change the model, send again, and Word can refresh it.</p>
+<label>What<select id="what"><option value="">Selected cells</option></select></label><p class="s" id="selInfo"></p>
+<label>As<select id="as"></select></label>
+<label>Title<input id="title" required maxlength="80" placeholder="e.g. Estimate changes 2026"></label>
+<label>Source line<input id="source" maxlength="160" placeholder="e.g. company reports, own estimates"></label>
+<button class="b p w" type="submit">Send to Word</button></form>
+<section class="card" id="mine"></section></main>
+
+<p class="m s" id="ver" style="padding:0 16px 60px"></p>
+<div id="bar" role="status" aria-live="polite"></div>
+<script src="shared/icons.js"></script><script src="version.js"></script><script src="core.js"></script><script src="shortcuts-src.js"></script><script src="ui.js"></script><script src="blocks.js"></script><script src="rewrite.js"></script><script src="providers.js"></script>
+<script src="functions.js"></script><script src="house.js"></script><script src="tools.js"></script><script src="quick.js"></script><script src="excel.js"></script></body></html>

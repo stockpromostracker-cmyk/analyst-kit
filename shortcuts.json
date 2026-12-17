@@ -1,0 +1,114 @@
+{
+ "actions": [
+  {
+   "id": "trace",
+   "type": "ExecuteFunction",
+   "name": "Audit cell"
+  },
+  {
+   "id": "openFind",
+   "type": "ExecuteFunction",
+   "name": "Find a line"
+  },
+  {
+   "id": "fmtNumber",
+   "type": "ExecuteFunction",
+   "name": "Number"
+  },
+  {
+   "id": "fmtPercent",
+   "type": "ExecuteFunction",
+   "name": "Percent"
+  },
+  {
+   "id": "fmtMultiple",
+   "type": "ExecuteFunction",
+   "name": "Multiple"
+  },
+  {
+   "id": "fmtPoints",
+   "type": "ExecuteFunction",
+   "name": "Points"
+  },
+  {
+   "id": "colour",
+   "type": "ExecuteFunction",
+   "name": "Colour code"
+  },
+  {
+   "id": "updateAll",
+   "type": "ExecuteFunction",
+   "name": "Send all again"
+  },
+  {
+   "id": "refreshData",
+   "type": "ExecuteFunction",
+   "name": "Refresh data"
+  }
+ ],
+ "shortcuts": [
+  {
+   "action": "trace",
+   "key": {
+    "default": "Ctrl+Alt+Shift+T",
+    "mac": "Command+Option+Shift+T"
+   }
+  },
+  {
+   "action": "openFind",
+   "key": {
+    "default": "Ctrl+Alt+Shift+F",
+    "mac": "Command+Option+Shift+F"
+   }
+  },
+  {
+   "action": "fmtNumber",
+   "key": {
+    "default": "Ctrl+Alt+Shift+N",
+    "mac": "Command+Option+Shift+N"
+   }
+  },
+  {
+   "action": "fmtPercent",
+   "key": {
+    "default": "Ctrl+Alt+Shift+P",
+    "mac": "Command+Option+Shift+P"
+   }
+  },
+  {
+   "action": "fmtMultiple",
+   "key": {
+    "default": "Ctrl+Alt+Shift+M",
+    "mac": "Command+Option+Shift+M"
+   }
+  },
+  {
+   "action": "fmtPoints",
+   "key": {
+    "default": "Ctrl+Alt+Shift+B",
+    "mac": "Command+Option+Shift+B"
+   }
+  },
+  {
+   "action": "colour",
+   "key": {
+    "default": "Ctrl+Alt+Shift+C",
+    "mac": "Command+Option+Shift+C"
+   }
+  },
+  {
+   "action": "updateAll",
+   "key": {
+    "default": "Ctrl+Alt+Shift+U",
+    "mac": "Command+Option+Shift+U"
+   }
+  },
+  {
+   "action": "refreshData",
+   "key": {
+    "default": "Ctrl+Alt+Shift+R",
+    "mac": "Command+Option+Shift+R"
+   }
+  }
+ ]
+}

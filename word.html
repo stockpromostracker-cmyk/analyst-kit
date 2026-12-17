@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analyst Kit for Word</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<link rel="stylesheet" href="shared/design-a.css"><link rel="stylesheet" href="kit.css"></head><body>
+<main>
+<section class="card" id="doc"></section>
+<section class="card"><h2 data-i="file">Insert from Excel</h2>
+<div class="row"><label class="grow">Font and colours of tables<select id="theme"><option value="red">House (Inter, red)</option><option value="plain">As the document</option></select></label></div>
+<label class="ck"><input type="checkbox" id="src" checked>Source line under tables and charts</label>
+<input id="q" type="search" placeholder="Search" aria-label="Search what was sent from Excel">
+<div class="row" id="flt"><select id="fBook" class="grow" aria-label="Workbook"></select><select id="fWhen" class="grow" aria-label="When it was sent"><option value="0">Any time</option><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div>
+<div class="row"><select id="fKind" class="grow" aria-label="Kind"><option value="">Everything</option><option value="table">Tables</option><option value="chart">Charts</option><option value="number">Numbers</option></select><select id="fSort" class="grow" aria-label="Order"><option value="new">Newest first</option><option value="book">By workbook</option><option value="title">By title</option></select></div>
+<div class="list" id="items"></div></section>
+<section class="card"><h2 data-i="wrench">Before you send the document</h2><p class="m s">Turns every linked figure into ordinary text, tables and pictures. Do it on the copy you send; the links cannot be put back.</p><button class="b" id="unlink">Remove all links</button></section>
+</main><div id="bar" role="status" aria-live="polite"></div>
+<script src="shared/icons.js"></script><script src="core.js"></script><script src="providers.js"></script>
+<script src="ui.js"></script><script src="word.js"></script></body></html>

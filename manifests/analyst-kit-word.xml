@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="TaskPaneApp">
+  <Id>5e1f54e2-2bc9-405f-a8ae-42cb07dac3da</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Analyst Kit</ProviderName>
+  <DefaultLocale>en-GB</DefaultLocale>
+  <DisplayName DefaultValue="Analyst Kit (Team) for Word"/>
+  <Description DefaultValue="Insert tables, numbers and charts published from Excel and refresh them."/>
+  <IconUrl DefaultValue="https://stockpromostracker-cmyk.github.io/analyst-kit/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://stockpromostracker-cmyk.github.io/analyst-kit/icon-64.png"/>
+  <SupportUrl DefaultValue="https://stockpromostracker-cmyk.github.io/analyst-kit/"/>
+  <AppDomains><AppDomain>https://stockpromostracker-cmyk.github.io</AppDomain></AppDomains>
+  <Hosts><Host Name="Document"/></Hosts>
+  <DefaultSettings><SourceLocation DefaultValue="https://stockpromostracker-cmyk.github.io/analyst-kit/word.html?v=1000"/></DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <FunctionFile resid="U.pane"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome"><Group id="AK.G.Kit"><Label resid="G.Kit"/><Icon><bt:Image size="16" resid="I.kit.16"/><bt:Image size="32" resid="I.kit.32"/><bt:Image size="80" resid="I.kit.80"/></Icon><Control xsi:type="Button" id="B.open"><Label resid="L.open"/><Supertip><Title resid="L.open"/><Description resid="T.open"/></Supertip><Icon><bt:Image size="16" resid="I.kit.16"/><bt:Image size="32" resid="I.kit.32"/><bt:Image size="80" resid="I.kit.80"/></Icon><Action xsi:type="ShowTaskpane"><TaskpaneId>AKWord</TaskpaneId><SourceLocation resid="U.pane"/></Action></Control></Group></OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="I.kit.16" DefaultValue="https://stockpromostracker-cmyk.github.io/analyst-kit/icon-16.png"/>
+        <bt:Image id="I.kit.32" DefaultValue="https://stockpromostracker-cmyk.github.io/analyst-kit/icon-32.png"/>
+        <bt:Image id="I.kit.80" DefaultValue="https://stockpromostracker-cmyk.github.io/analyst-kit/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls><bt:Url id="U.pane" DefaultValue="https://stockpromostracker-cmyk.github.io/analyst-kit/word.html?v=1000"/></bt:Urls>
+      <bt:ShortStrings><bt:String id="G.Kit" DefaultValue="Analyst Kit"/><bt:String id="L.open" DefaultValue="Linked figures"/></bt:ShortStrings>
+      <bt:LongStrings><bt:String id="T.open" DefaultValue="Insert tables, numbers and charts published from Excel and refresh them."/></bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

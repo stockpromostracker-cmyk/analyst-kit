@@ -1,0 +1,1278 @@
+{
+ "functions": [
+  {
+   "id": "PRICE",
+   "name": "PRICE",
+   "description": "Closing price on a date (or the last trading day before it). Latest close when no date is given. Example: =AK.PRICE(\"enea\",\"2026-06-30\")",
+   "parameters": [
+    {
+     "name": "company",
+     "description": "Name, ticker or ISIN, e.g. \"enea\"",
+     "type": "string"
+    },
+    {
+     "name": "date",
+     "description": "\"2026-06-30\", \"30 Jun 2026\", \"today\", \"-1y\", \"2026Q2\" (its last day), \"report 2026Q2\" (the day it was published) or a date cell",
+     "type": "any",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "number"
+   }
+  },
+  {
+   "id": "HIST",
+   "name": "HIST",
+   "description": "Daily closes as two columns (date, close). Format the first column as a date. Example: =AK.HIST(\"enea\",\"-1y\",\"today\")",
+   "parameters": [
+    {
+     "name": "company",
+     "description": "Name, ticker or ISIN, e.g. \"enea\"",
+     "type": "string"
+    },
+    {
+     "name": "start",
+     "description": "\"2026-06-30\", \"30 Jun 2026\", \"today\", \"-1y\", \"2026Q2\" (its last day), \"report 2026Q2\" (the day it was published) or a date cell",
+     "type": "any"
+    },
+    {
+     "name": "end",
+     "description": "Last day, written the same way",
+     "type": "any",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "any",
+    "dimensionality": "matrix"
+   }
+  },
+  {
+   "id": "FX",
+   "name": "FX",
+   "description": "ECB reference rate: how much of the second currency one unit of the first buys. Example: =AK.FX(\"USD\",\"SEK\",\"2026-06-30\")",
+   "parameters": [
+    {
+     "name": "from",
+     "description": "Currency, e.g. USD",
+     "type": "string"
+    },
+    {
+     "name": "to",
+     "description": "Currency, e.g. SEK",
+     "type": "string"
+    },
+    {
+     "name": "date",
+     "description": "\"2026-06-30\", \"30 Jun 2026\", \"today\", \"-1y\", \"2026Q2\" (its last day), \"report 2026Q2\" (the day it was published) or a date cell",
+     "type": "any",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "number"
+   }
+  },
+  {
+   "id": "MCAP",
+   "name": "MCAP",
+   "description": "Market value in millions on a date: the share count in the company's own documents times the closing price. Audit cell shows both. Example: =AK.MCAP(\"enea\",\"SEK\",\"2026-06-30\")",
+   "parameters": [
+    {
+     "name": "company",
+     "description": "Name, ticker or ISIN, e.g. \"enea\"",
+     "type": "string"
+    },
+    {
+     "name": "currency",
+     "description": "Currency; the listing currency when left out",
+     "type": "string",
+     "optional": true
+    },
+    {
+     "name": "date",
+     "description": "\"2026-06-30\", \"30 Jun 2026\", \"today\", \"-1y\", \"2026Q2\" (its last day), \"report 2026Q2\" (the day it was published) or a date cell; latest when left out",
+     "type": "any",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "number"
+   }
+  },
+  {
+   "id": "SHARES",
+   "name": "SHARES",
+   "description": "Number of shares in millions, from the latest report or exchange release on or before the date, adjusted for later splits. Example: =AK.SHARES(\"enea\")",
+   "parameters": [
+    {
+     "name": "company",
+     "description": "Name, ticker or ISIN, e.g. \"enea\"",
+     "type": "string"
+    },
+    {
+     "name": "date",
+     "description": "\"2026-06-30\", \"30 Jun 2026\", \"today\", \"-1y\", \"2026Q2\" (its last day), \"report 2026Q2\" (the day it was published) or a date cell; latest when left out",
+     "type": "any",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "number"
+   }
+  },
+  {
+   "id": "NUM",
+   "name": "NUM",
+   "description": "Reported figure from the company's own reports (Nordic) or SEC filings (US), in millions (per-share items as reported). Quarterly cash flow is the single quarter, not year to date. Example: =AK.NUM(\"enea\",\"revenue\",\"2026Q3\")",
+   "parameters": [
+    {
+     "name": "company",
+     "description": "Name, ticker or ISIN, e.g. \"enea\"",
+     "type": "string"
+    },
+    {
+     "name": "item",
+     "description": "revenue, ebit, net income, operating cash flow, inventory ...",
+     "type": "string"
+    },
+    {
+     "name": "period",
+     "description": "2025, 2025Q3, Q3 2025, 2025/3A, \"LTM\" (last four quarters) or \"latest\"",
+     "type": "any"
+    },
+    {
+     "name": "basis",
+     "description": "\"latest\" (restated if restated, default) or \"first\" (as first reported)",
+     "type": "string",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "number"
+   }
+  },
+  {
+   "id": "SOURCE",
+   "name": "SOURCE",
+   "description": "Link to the report behind AK.NUM. Wrap it in HYPERLINK to make it clickable. Example: =HYPERLINK(AK.SOURCE(\"enea\",\"revenue\",\"2026Q3\"),\"report\")",
+   "parameters": [
+    {
+     "name": "company",
+     "description": "Name, ticker or ISIN, e.g. \"enea\"",
+     "type": "string"
+    },
+    {
+     "name": "item",
+     "description": "Same item as in AK.NUM",
+     "type": "string"
+    },
+    {
+     "name": "period",
+     "description": "Same period as in AK.NUM",
+     "type": "any"
+    }
+   ],
+   "result": {
+    "type": "string"
+   }
+  },
+  {
+   "id": "CO",
+   "name": "CO",
+   "description": "Company details: name, isin, ticker, lei, orgnr, country. Example: =AK.CO(\"enea\",\"isin\")",
+   "parameters": [
+    {
+     "name": "company",
+     "description": "Name, ticker or ISIN, e.g. \"enea\"",
+     "type": "string"
+    },
+    {
+     "name": "field",
+     "description": "name (default), isin, ticker, lei, orgnr, country",
+     "type": "string",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "string"
+   }
+  },
+  {
+   "id": "YOY",
+   "name": "YOY",
+   "description": "Growth on the earlier value. #N/A when the earlier value is zero or negative. Example: =AK.YOY(H10,D10)",
+   "parameters": [
+    {
+     "name": "now",
+     "description": "Later value",
+     "type": "number"
+    },
+    {
+     "name": "before",
+     "description": "Earlier value",
+     "type": "number"
+    }
+   ],
+   "result": {
+    "type": "number"
+   }
+  },
+  {
+   "id": "CAGR",
+   "name": "CAGR",
+   "description": "Compound annual growth rate. Example: =AK.CAGR(D10,H10,4)",
+   "parameters": [
+    {
+     "name": "start",
+     "description": "First value",
+     "type": "number"
+    },
+    {
+     "name": "end",
+     "description": "Last value",
+     "type": "number"
+    },
+    {
+     "name": "years",
+     "description": "Number of years between them",
+     "type": "number"
+    }
+   ],
+   "result": {
+    "type": "number"
+   }
+  },
+  {
+   "id": "REVISION",
+   "name": "REVISION",
+   "description": "Estimate change, new against old. With TRUE as third argument: change in percentage points, for margins. Example: =AK.REVISION(F12,E12)",
+   "parameters": [
+    {
+     "name": "now",
+     "description": "New estimate",
+     "type": "number"
+    },
+    {
+     "name": "old",
+     "description": "Old estimate",
+     "type": "number"
+    },
+    {
+     "name": "points",
+     "description": "TRUE for margins: percentage points",
+     "type": "boolean",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "number"
+   }
+  },
+  {
+   "id": "PERIODS",
+   "name": "PERIODS",
+   "description": "A row of period labels, quarters and years, in the layout and style you choose. Example: =AK.PERIODS(2023,2028,\"Q\",\"2026/1A\",\"enea\")",
+   "parameters": [
+    {
+     "name": "first",
+     "description": "First period: 2023 or 2023Q1",
+     "type": "any"
+    },
+    {
+     "name": "last",
+     "description": "Last period: 2028 or 2028Q4",
+     "type": "any"
+    },
+    {
+     "name": "layout",
+     "description": "Q (default), Y, QQQQY, YQQQQ or YQQQQY",
+     "type": "string",
+     "optional": true
+    },
+    {
+     "name": "style",
+     "description": "One label as you want it, e.g. \"2026/1A\" or \"Q1 2026\" (default)",
+     "type": "any",
+     "optional": true
+    },
+    {
+     "name": "actual",
+     "description": "For styles with A and F/E: the last reported quarter, or the company to look it up",
+     "type": "any",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "any",
+    "dimensionality": "matrix"
+   }
+  },
+  {
+   "id": "LABEL",
+   "name": "LABEL",
+   "description": "One period label in another style, or a number of periods later. Reads dates too. Example: =AK.LABEL(\"2026/3A\",\"Q1 2026\")",
+   "parameters": [
+    {
+     "name": "period",
+     "description": "A label or a date",
+     "type": "any"
+    },
+    {
+     "name": "style",
+     "description": "One label as you want it, e.g. \"1Q26\"",
+     "type": "any"
+    },
+    {
+     "name": "shift",
+     "description": "Periods to move: 1 is the next, -4 is four back",
+     "type": "number",
+     "optional": true
+    },
+    {
+     "name": "actual",
+     "description": "For styles with A and F/E: the last reported quarter, or the company",
+     "type": "any",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "any"
+   }
+  },
+  {
+   "id": "PERIODEND",
+   "name": "PERIODEND",
+   "description": "The last day of a period, from the company's own reports, or calendar dates without a company. Example: =AK.PERIODEND(\"2026Q3\",\"enea\")",
+   "parameters": [
+    {
+     "name": "periods",
+     "description": "One label or a row of labels",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "company",
+     "description": "Name, ticker or ISIN; calendar dates when left out",
+     "type": "string",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "any",
+    "dimensionality": "matrix"
+   }
+  },
+  {
+   "id": "REPORTDATE",
+   "name": "REPORTDATE",
+   "description": "The day the company published its report for the period. Example: =AK.REPORTDATE(\"enea\",\"2026Q3\")",
+   "parameters": [
+    {
+     "name": "company",
+     "description": "Name, ticker or ISIN, e.g. \"enea\"",
+     "type": "string"
+    },
+    {
+     "name": "periods",
+     "description": "One label or a row of labels",
+     "type": "any",
+     "dimensionality": "matrix"
+    }
+   ],
+   "result": {
+    "type": "any",
+    "dimensionality": "matrix"
+   }
+  },
+  {
+   "id": "LTM",
+   "name": "LTM",
+   "description": "Sum of the last four filled quarters in a range. Example: =AK.LTM(D10:M10)",
+   "parameters": [
+    {
+     "name": "quarters",
+     "description": "Quarterly values, oldest first",
+     "type": "any",
+     "dimensionality": "matrix"
+    }
+   ],
+   "result": {
+    "type": "number"
+   }
+  },
+  {
+   "id": "FY",
+   "name": "FY",
+   "description": "A year built from its quarters, found by the period labels. Says which quarter is missing instead of adding three. Example: =AK.FY($D10:$AA10,$D$2:$AA$2,2026)",
+   "parameters": [
+    {
+     "name": "values",
+     "description": "Quarterly values",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "periods",
+     "description": "Labels over them: 2026/1A, Q1 2026, 2026Q1",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "year",
+     "description": "Year",
+     "type": "any"
+    },
+    {
+     "name": "mode",
+     "description": "\"sum\" (default), \"end\" for balance sheet, \"avg\"",
+     "type": "string",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "number"
+   }
+  },
+  {
+   "id": "IMPLIED",
+   "name": "IMPLIED",
+   "description": "What is left of a full-year figure after the quarters so far, e.g. the Q4 a guidance implies. Example: =AK.IMPLIED(H10,D10:F10)",
+   "parameters": [
+    {
+     "name": "fullyear",
+     "description": "Full-year figure or guidance",
+     "type": "number"
+    },
+    {
+     "name": "sofar",
+     "description": "Quarters already reported",
+     "type": "any",
+     "dimensionality": "matrix"
+    }
+   ],
+   "result": {
+    "type": "number"
+   }
+  },
+  {
+   "id": "SAFEDIV",
+   "name": "SAFEDIV",
+   "description": "Division that returns #N/A with a reason, or your own fallback, instead of #DIV/0!. Example: =AK.SAFEDIV(D12,D10,\"n.m.\")",
+   "parameters": [
+    {
+     "name": "numerator",
+     "description": "Above the line",
+     "type": "any"
+    },
+    {
+     "name": "denominator",
+     "description": "Below the line",
+     "type": "any"
+    },
+    {
+     "name": "fallback",
+     "description": "Shown when the division is not possible",
+     "type": "any",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "any"
+   }
+  },
+  {
+   "id": "FADE",
+   "name": "FADE",
+   "description": "A path from one value to another in equal steps, across one row. Shape above 1 moves faster early. Example: =AK.FADE(12%,3%,8)",
+   "parameters": [
+    {
+     "name": "start",
+     "description": "Value before the first step",
+     "type": "number"
+    },
+    {
+     "name": "end",
+     "description": "Value at the last step",
+     "type": "number"
+    },
+    {
+     "name": "steps",
+     "description": "Number of columns",
+     "type": "number"
+    },
+    {
+     "name": "shape",
+     "description": "1 = straight line (default)",
+     "type": "number",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "any",
+    "dimensionality": "matrix"
+   }
+  },
+  {
+   "id": "DIFF",
+   "name": "DIFF",
+   "description": "Difference between two blocks: % for levels, percentage points for margins. Example: =AK.DIFF(B5:M20,B25:M40,A5:A20)",
+   "parameters": [
+    {
+     "name": "mine",
+     "description": "The block to judge",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "against",
+     "description": "The block to compare with",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "labels",
+     "description": "Row labels; a % in the label means percentage points. TRUE = points everywhere",
+     "type": "any",
+     "dimensionality": "matrix",
+     "optional": true
+    }
+   ],
+   "options": {
+    "allowErrorForDataTypeAny": true
+   },
+   "result": {
+    "type": "any",
+    "dimensionality": "matrix"
+   }
+  },
+  {
+   "id": "HITRATE",
+   "name": "HITRATE",
+   "description": "Your record against consensus, one row per metric. Example: =AK.HITRATE(B5:M20,B25:M40,B45:M60,A5:A20)",
+   "parameters": [
+    {
+     "name": "mine",
+     "description": "Your estimates",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "consensus",
+     "description": "Consensus",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "actual",
+     "description": "Outcomes; empty where not reported",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "labels",
+     "description": "Row labels; a % in the label means the miss is in points",
+     "type": "any",
+     "dimensionality": "matrix",
+     "optional": true
+    },
+    {
+     "name": "within",
+     "description": "Adds a column: share of reports within this miss, e.g. 5%",
+     "type": "number",
+     "optional": true
+    }
+   ],
+   "options": {
+    "allowErrorForDataTypeAny": true
+   },
+   "result": {
+    "type": "any",
+    "dimensionality": "matrix"
+   }
+  },
+  {
+   "id": "TRACKRECORD",
+   "name": "TRACKRECORD",
+   "description": "Your record from a long table of saved estimates and outcomes. Select the whole table with its headings. Example: =AK.TRACKRECORD(RevHistory[#All])",
+   "parameters": [
+    {
+     "name": "history",
+     "description": "The whole table, headings included: Period, Metric, Estimate, Actual, Snapshot label",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "metrics",
+     "description": "Only these metrics; all when left out",
+     "type": "any",
+     "dimensionality": "matrix",
+     "optional": true
+    },
+    {
+     "name": "snapshot",
+     "description": "Text in the snapshot label (Preview), or \"last\" for the latest of any kind",
+     "type": "string",
+     "optional": true
+    },
+    {
+     "name": "within",
+     "description": "Adds a column: share of reports within this miss, e.g. 5%",
+     "type": "number",
+     "optional": true
+    }
+   ],
+   "options": {
+    "allowErrorForDataTypeAny": true
+   },
+   "result": {
+    "type": "any",
+    "dimensionality": "matrix"
+   }
+  },
+  {
+   "id": "REVTABLE",
+   "name": "REVTABLE",
+   "description": "Estimate changes against your saved snapshots. Example: =AK.REVTABLE(B7:F22,G7:G22,A7:A22)",
+   "parameters": [
+    {
+     "name": "snapshots",
+     "description": "Snapshot columns, oldest first",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "current",
+     "description": "The live estimates",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "labels",
+     "description": "Row labels; a % in the label means percentage points",
+     "type": "any",
+     "dimensionality": "matrix",
+     "optional": true
+    }
+   ],
+   "options": {
+    "allowErrorForDataTypeAny": true
+   },
+   "result": {
+    "type": "any",
+    "dimensionality": "matrix"
+   }
+  },
+  {
+   "id": "TABLE",
+   "name": "TABLE",
+   "description": "A note table filled from a model sheet by row label and period. Example: =AK.TABLE('Database Output'!A1:BK165,A3:A40,B1:F1,\"n.a.\")",
+   "parameters": [
+    {
+     "name": "source",
+     "description": "Labels in the first column, periods in the first row",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "rows",
+     "description": "The row labels you want",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "periods",
+     "description": "The periods you want",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "missing",
+     "description": "Shown for an empty cell, e.g. \"n.a.\"",
+     "type": "any",
+     "optional": true
+    },
+    {
+     "name": "negatives",
+     "description": "Shown for a negative number, e.g. \"neg\"",
+     "type": "any",
+     "optional": true
+    }
+   ],
+   "options": {
+    "allowErrorForDataTypeAny": true
+   },
+   "result": {
+    "type": "any",
+    "dimensionality": "matrix"
+   }
+  },
+  {
+   "id": "GROWTHBLOCK",
+   "name": "GROWTHBLOCK",
+   "description": "Growth analysis of one unit, nine rows for the last quarters of the range. Example: =AK.GROWTHBLOCK(Model_Q!D29:AL29,Model_Q!D35:AL35,Model_Q!D30:AL30,12)",
+   "parameters": [
+    {
+     "name": "sales",
+     "description": "The unit's quarterly sales",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "group",
+     "description": "Group sales, same columns",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "organic",
+     "description": "Organic growth, same columns",
+     "type": "any",
+     "dimensionality": "matrix",
+     "optional": true
+    },
+    {
+     "name": "columns",
+     "description": "How many of the last quarters to show",
+     "type": "number",
+     "optional": true
+    },
+    {
+     "name": "easy",
+     "description": "Comparison growth below this is EASY (0%)",
+     "type": "number",
+     "optional": true
+    },
+    {
+     "name": "hard",
+     "description": "Above this is HARD (10%)",
+     "type": "number",
+     "optional": true
+    },
+    {
+     "name": "zeros",
+     "description": "TRUE when zero is a real figure",
+     "type": "boolean",
+     "optional": true
+    }
+   ],
+   "options": {
+    "allowErrorForDataTypeAny": true
+   },
+   "result": {
+    "type": "any",
+    "dimensionality": "matrix"
+   }
+  },
+  {
+   "id": "SIGNAL",
+   "name": "SIGNAL",
+   "description": "Acceleration in a growth series, against its own normal variation. Example: =AK.SIGNAL(Model_Q!D36:AL36,1.5,2%,12)",
+   "parameters": [
+    {
+     "name": "growth",
+     "description": "Quarterly growth, oldest first",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "sensitivity",
+     "description": "Higher = fewer signals (1.5)",
+     "type": "number",
+     "optional": true
+    },
+    {
+     "name": "floor",
+     "description": "Smallest change that counts (2%)",
+     "type": "number",
+     "optional": true
+    },
+    {
+     "name": "columns",
+     "description": "How many of the last quarters to show",
+     "type": "number",
+     "optional": true
+    }
+   ],
+   "options": {
+    "allowErrorForDataTypeAny": true
+   },
+   "result": {
+    "type": "any",
+    "dimensionality": "matrix"
+   }
+  },
+  {
+   "id": "DCFGRID",
+   "name": "DCFGRID",
+   "description": "DCF value per share for every mix of WACC and terminal margin. Example: =AK.DCFGRID(C79:L79,C68:L68,C61:L61,C56:L56,U23:Y23,T24:T28,2%,20.6%,C17,C45)",
+   "parameters": [
+    {
+     "name": "cashflow",
+     "description": "Free cash flow per year",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "sales",
+     "description": "Sales per year",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "margin",
+     "description": "Margin per year",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "years",
+     "description": "The years",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "waccs",
+     "description": "WACC values across the top",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "margins",
+     "description": "Terminal margins down the side",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "growth",
+     "description": "Terminal growth",
+     "type": "number"
+    },
+    {
+     "name": "tax",
+     "description": "Tax rate",
+     "type": "number"
+    },
+    {
+     "name": "netdebt",
+     "description": "Net debt",
+     "type": "number"
+    },
+    {
+     "name": "shares",
+     "description": "Number of shares",
+     "type": "number"
+    },
+    {
+     "name": "left",
+     "description": "Part of the first year that is left, e.g. 0.5 (1)",
+     "type": "number",
+     "optional": true
+    }
+   ],
+   "options": {
+    "allowErrorForDataTypeAny": true
+   },
+   "result": {
+    "type": "any",
+    "dimensionality": "matrix"
+   }
+  },
+  {
+   "id": "PRICEDIN",
+   "name": "PRICEDIN",
+   "description": "The yearly growth that today's enterprise value pays for. Example: =AK.PRICEDIN(2000,100,25%,9%,10)",
+   "parameters": [
+    {
+     "name": "ev",
+     "description": "Enterprise value",
+     "type": "number"
+    },
+    {
+     "name": "nopat",
+     "description": "Operating profit after tax",
+     "type": "number"
+    },
+    {
+     "name": "roic",
+     "description": "Return on new capital",
+     "type": "number"
+    },
+    {
+     "name": "wacc",
+     "description": "WACC",
+     "type": "number"
+    },
+    {
+     "name": "years",
+     "description": "Years of growth",
+     "type": "number"
+    }
+   ],
+   "result": {
+    "type": "number"
+   }
+  },
+  {
+   "id": "ATTRIB",
+   "name": "ATTRIB",
+   "description": "Splits a share price move into estimate changes and the multiple. Example: =AK.ATTRIB(100,130,10,11)",
+   "parameters": [
+    {
+     "name": "price0",
+     "description": "Price at the start",
+     "type": "number"
+    },
+    {
+     "name": "price1",
+     "description": "Price at the end",
+     "type": "number"
+    },
+    {
+     "name": "estimate0",
+     "description": "Estimate at the start",
+     "type": "number"
+    },
+    {
+     "name": "estimate1",
+     "description": "Estimate at the end",
+     "type": "number"
+    }
+   ],
+   "result": {
+    "type": "any",
+    "dimensionality": "matrix"
+   }
+  },
+  {
+   "id": "COSTBASIS",
+   "name": "COSTBASIS",
+   "description": "What the current holders paid, from daily price and volume. Example: =AK.COSTBASIS(A2:A2500,B2:B2500,C2:C2500,18800,49.5,\"summary\")",
+   "parameters": [
+    {
+     "name": "dates",
+     "description": "Trading days, oldest first",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "prices",
+     "description": "Average or closing price per day",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "volumes",
+     "description": "Shares traded per day",
+     "type": "any",
+     "dimensionality": "matrix"
+    },
+    {
+     "name": "float",
+     "description": "Free float, in the same unit as the volume",
+     "type": "number"
+    },
+    {
+     "name": "price",
+     "description": "Today's price",
+     "type": "number"
+    },
+    {
+     "name": "output",
+     "description": "\"summary\" (default), \"bins\", \"years\", \"held\", \"turnover\", \"chart\"",
+     "type": "string",
+     "optional": true
+    },
+    {
+     "name": "band",
+     "description": "Width of a price band",
+     "type": "number",
+     "optional": true
+    },
+    {
+     "name": "years",
+     "description": "Years shown one by one (10)",
+     "type": "number",
+     "optional": true
+    },
+    {
+     "name": "placings",
+     "description": "Share issues: date, shares, price",
+     "type": "any",
+     "dimensionality": "matrix",
+     "optional": true
+    }
+   ],
+   "options": {
+    "allowErrorForDataTypeAny": true
+   },
+   "result": {
+    "type": "any",
+    "dimensionality": "matrix"
+   }
+  },
+  {
+   "id": "VOLUME",
+   "name": "VOLUME",
+   "description": "Average daily trading: shares, value in millions, or share of the company. Example: =AK.VOLUME(\"enea\",60,\"value\")",
+   "parameters": [
+    {
+     "name": "company",
+     "description": "Name, ticker or ISIN, e.g. \"enea\"",
+     "type": "string"
+    },
+    {
+     "name": "days",
+     "description": "Trading days to average (60)",
+     "type": "number",
+     "optional": true
+    },
+    {
+     "name": "what",
+     "description": "\"shares\" (default), \"value\" or \"percent\"",
+     "type": "string",
+     "optional": true
+    },
+    {
+     "name": "date",
+     "description": "\"2026-06-30\", \"30 Jun 2026\", \"today\", \"-1y\", \"2026Q2\" (its last day), \"report 2026Q2\" (the day it was published) or a date cell; latest when left out",
+     "type": "any",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "number"
+   }
+  },
+  {
+   "id": "RETURN",
+   "name": "RETURN",
+   "description": "Share price change between two dates, or the difference against an index. Example: =AK.RETURN(\"enea\",\"-1y\",\"today\",\"OMXSPI\")",
+   "parameters": [
+    {
+     "name": "company",
+     "description": "Name, ticker or ISIN, e.g. \"enea\"",
+     "type": "string"
+    },
+    {
+     "name": "start",
+     "description": "\"2026-06-30\", \"30 Jun 2026\", \"today\", \"-1y\", \"2026Q2\" (its last day), \"report 2026Q2\" (the day it was published) or a date cell",
+     "type": "any"
+    },
+    {
+     "name": "end",
+     "description": "Last day, written the same way; today when left out",
+     "type": "any",
+     "optional": true
+    },
+    {
+     "name": "index",
+     "description": "OMXSPI, OMXS30, SPX, NASDAQ, STOXX 600, DAX or a Yahoo symbol",
+     "type": "string",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "number"
+   }
+  },
+  {
+   "id": "BETA",
+   "name": "BETA",
+   "description": "Beta from weekly returns against an index. Example: =AK.BETA(\"enea\")",
+   "parameters": [
+    {
+     "name": "company",
+     "description": "Name, ticker or ISIN, e.g. \"enea\"",
+     "type": "string"
+    },
+    {
+     "name": "index",
+     "description": "The home market when left out",
+     "type": "string",
+     "optional": true
+    },
+    {
+     "name": "years",
+     "description": "Years of weekly returns (2)",
+     "type": "number",
+     "optional": true
+    },
+    {
+     "name": "date",
+     "description": "\"2026-06-30\", \"30 Jun 2026\", \"today\", \"-1y\", \"2026Q2\" (its last day), \"report 2026Q2\" (the day it was published) or a date cell; latest when left out",
+     "type": "any",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "number"
+   }
+  },
+  {
+   "id": "MULTIPLE",
+   "name": "MULTIPLE",
+   "description": "P/E, P/S, P/B, EV/sales or EV/EBIT on a date, from reported figures. Example: =AK.MULTIPLE(\"enea\",\"P/S\",\"2026-06-30\")",
+   "parameters": [
+    {
+     "name": "company",
+     "description": "Name, ticker or ISIN, e.g. \"enea\"",
+     "type": "string"
+    },
+    {
+     "name": "multiple",
+     "description": "\"P/E\", \"P/S\", \"P/B\", \"EV/sales\" or \"EV/EBIT\"",
+     "type": "string"
+    },
+    {
+     "name": "date",
+     "description": "\"2026-06-30\", \"30 Jun 2026\", \"today\", \"-1y\", \"2026Q2\" (its last day), \"report 2026Q2\" (the day it was published) or a date cell; latest when left out",
+     "type": "any",
+     "optional": true
+    },
+    {
+     "name": "netdebt",
+     "description": "Net debt in millions, for EV",
+     "type": "number",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "number"
+   }
+  },
+  {
+   "id": "REACTION",
+   "name": "REACTION",
+   "description": "Share price moves on the company's report days. Example: =AK.REACTION(\"enea\",8)",
+   "parameters": [
+    {
+     "name": "company",
+     "description": "Name, ticker or ISIN, e.g. \"enea\"",
+     "type": "string"
+    },
+    {
+     "name": "reports",
+     "description": "Number of reports (8)",
+     "type": "number",
+     "optional": true
+    },
+    {
+     "name": "index",
+     "description": "The home market when left out",
+     "type": "string",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "any",
+    "dimensionality": "matrix"
+   }
+  },
+  {
+   "id": "SHORTS",
+   "name": "SHORTS",
+   "description": "Share of the company sold short, from the Swedish register. Example: =AK.SHORTS(\"enea\")",
+   "parameters": [
+    {
+     "name": "company",
+     "description": "Name, ticker or ISIN, e.g. \"enea\"",
+     "type": "string"
+    },
+    {
+     "name": "date",
+     "description": "\"2026-06-30\", \"30 Jun 2026\", \"today\", \"-1y\", \"2026Q2\" (its last day), \"report 2026Q2\" (the day it was published) or a date cell; latest when left out",
+     "type": "any",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "number"
+   }
+  },
+  {
+   "id": "INSIDERS",
+   "name": "INSIDERS",
+   "description": "Insiders' purchases less sales, SEK millions. Example: =AK.INSIDERS(\"enea\",12)",
+   "parameters": [
+    {
+     "name": "company",
+     "description": "Name, ticker or ISIN, e.g. \"enea\"",
+     "type": "string"
+    },
+    {
+     "name": "months",
+     "description": "Months back (12)",
+     "type": "number",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "number"
+   }
+  },
+  {
+   "id": "FUNDS",
+   "name": "FUNDS",
+   "description": "The largest fund owners and what they bought or sold last quarter. Example: =AK.FUNDS(\"enea\",10)",
+   "parameters": [
+    {
+     "name": "company",
+     "description": "Name, ticker or ISIN, e.g. \"enea\"",
+     "type": "string"
+    },
+    {
+     "name": "rows",
+     "description": "How many to show (10)",
+     "type": "number",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "any",
+    "dimensionality": "matrix"
+   }
+  },
+  {
+   "id": "OWNERCOST",
+   "name": "OWNERCOST",
+   "description": "What the current owners paid, with prices and volumes fetched for you. Example: =AK.OWNERCOST(\"enea\",\"summary\")",
+   "parameters": [
+    {
+     "name": "company",
+     "description": "Name, ticker or ISIN, e.g. \"enea\"",
+     "type": "string"
+    },
+    {
+     "name": "output",
+     "description": "\"summary\" (default), \"bins\", \"years\" or \"chart\"",
+     "type": "string",
+     "optional": true
+    },
+    {
+     "name": "float",
+     "description": "Free float, million shares; all shares when left out",
+     "type": "number",
+     "optional": true
+    },
+    {
+     "name": "start",
+     "description": "First day of trading to read, e.g. \"-5y\" (default)",
+     "type": "any",
+     "optional": true
+    },
+    {
+     "name": "band",
+     "description": "Width of a price band for \"bins\"",
+     "type": "number",
+     "optional": true
+    }
+   ],
+   "result": {
+    "type": "any",
+    "dimensionality": "matrix"
+   }
+  }
+ ]
+}
